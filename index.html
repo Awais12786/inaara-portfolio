@@ -17,53 +17,14 @@
             theme: {
                 extend: {
                     colors: {
-                        "on-secondary-container": "#004b73",
-                        "outline-variant": "#d2c3c1",
-                        "surface-bright": "#faf9f7",
-                        "on-background": "#1a1c1b",
-                        "secondary-fixed-dim": "#A5E2FF",
-                        "on-error-container": "#93000a",
-                        "on-tertiary-fixed-variant": "#5b3e4d",
-                        "tertiary-fixed": "#ffd8ea",
-                        "surface-container-lowest": "#ffffff",
-                        "error-container": "#ffdad6",
-                        "surface-container-high": "#e9e8e6",
-                        "on-tertiary-fixed": "#2b1421",
-                        "on-surface": "#1a1c1b",
-                        "outline": "#A5E2FF",
-                        "surface": "#faf9f7",
-                        "surface-tint": "#A5E2FF",
-                        "surface-container-low": "#f4f3f1",
-                        "tertiary": "#745665",
-                        "surface-container": "#efeeec",
-                        "primary-container": "#e6f7ff",
-                        "primary": "#A5E2FF",
-                        "inverse-surface": "#2f3130",
-                        "error": "#ba1a1a",
-                        "secondary-container": "#e1f3ff",
-                        "tertiary-container": "#f1cadd",
-                        "secondary": "#5f5d6c",
-                        "on-primary-fixed": "#003350",
-                        "surface-dim": "#dadad8",
-                        "on-tertiary": "#ffffff",
-                        "primary-fixed": "#dcf3ff",
-                        "background": "#faf9f7",
-                        "surface-variant": "#e3e2e0",
-                        "on-primary-fixed-variant": "#004b73",
-                        "on-primary": "#003350", 
-                        "on-tertiary-container": "#715363",
-                        "inverse-on-surface": "#f1f1ef",
-                        "on-secondary-fixed": "#1b1a27",
-                        "on-secondary": "#ffffff",
-                        "secondary-fixed": "#e4e0f2",
-                        "tertiary-fixed-dim": "#e2bcce",
-                        "inverse-primary": "#80cfff",
-                        "surface-container-highest": "#e3e2e0",
-                        "primary-fixed-dim": "#80cfff",
-                        "on-secondary-fixed-variant": "#474554",
-                        "on-primary-container": "#004b73",
-                        "on-surface-variant": "#4f4443",
-                        "on-error": "#ffffff"
+                        "primary": "#C71F5F", 
+                        "primary-dim": "#9E184A",
+                        "primary-light": "#D94D85",
+                        "surface-bg": "#18181B", 
+                        "surface-alt": "#27272A", 
+                        "surface-light": "#3F3F46", 
+                        "text-main": "#FFFFFF",
+                        "text-muted": "#A1A1AA"
                     },
                     fontFamily: {
                         "headline": ["Outfit", "sans-serif"],
@@ -81,7 +42,7 @@
                     animation: {
                         'float': 'float 6s ease-in-out infinite',
                         'fade-up': 'fadeUp 0.8s ease-out forwards',
-                        'glow-pulse': 'glowPulse 3s ease-in-out infinite',
+                        'glow-pulse': 'glowPulse 4s ease-in-out infinite',
                         'marquee-left': 'marqueeLeft 40s linear infinite',
                         'marquee-right': 'marqueeRight 40s linear infinite',
                     },
@@ -95,8 +56,8 @@
                             '100%': { opacity: '1', transform: 'translateY(0)' },
                         },
                         glowPulse: {
-                            '0%, 100%': { filter: 'drop-shadow(0 0 10px rgba(165,226,255,0.5))' },
-                            '50%': { filter: 'drop-shadow(0 0 25px rgba(165,226,255,1))' },
+                            '0%, 100%': { filter: 'drop-shadow(0 4px 15px rgba(199, 31, 95, 0.3))' },
+                            '50%': { filter: 'drop-shadow(0 8px 30px rgba(199, 31, 95, 0.5))' },
                         },
                         marqueeLeft: {
                             '0%': { transform: 'translateX(0)' },
@@ -119,8 +80,8 @@
 
         body {
             font-family: 'Manrope', sans-serif;
-            background-color: #FAF9F7;
-            color: #1a1c1b;
+            background-color: #18181B;
+            color: #FFFFFF;
         }
 
         .font-serif {
@@ -133,476 +94,434 @@
             transition: all 0.3s ease;
         }
 
-        .icon-hover:hover .material-symbols-outlined {
-            transform: scale(1.1);
-            color: #A5E2FF;
-            filter: drop-shadow(0 0 8px #A5E2FF);
-        }
-
         .glass-card {
-            background: rgba(255, 255, 255, 0.6);
+            background: rgba(63, 63, 70, 0.8);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(165, 226, 255, 0.4);
-            box-shadow: 0 4px 30px rgba(165, 226, 255, 0.15);
+            border: 1px solid rgba(199, 31, 95, 0.2);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
         }
 
         .transition-standard {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        
+
         .text-glow {
-            color: #0073B2;
-            text-shadow: 0 0 20px rgba(165, 226, 255, 0.8);
+            color: #C71F5F;
+            text-shadow: 0 4px 20px rgba(199, 31, 95, 0.4);
+        }
+
+        /* Hide scrollbar for slider */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .mask-fade-edges {
+            mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+        }
+
+        .hover\:pause-animation:hover {
+            animation-play-state: paused;
         }
     </style>
 </head>
 
-<body class="bg-surface selection:bg-[#A5E2FF] selection:text-[#003350] overflow-x-hidden">
-    <nav class="fixed top-0 w-full z-50 bg-[#FAF9F7]/80 backdrop-blur-xl border-b border-[#A5E2FF]/30 shadow-[0_4px_30px_rgba(165,226,255,0.1)]">
-        <div class="flex justify-between items-center px-6 md:px-8 py-5 max-w-screen-2xl mx-auto">
-            <div class="text-2xl font-serif tracking-tight text-[#003350] drop-shadow-[0_0_8px_rgba(165,226,255,0.8)]">Inaara</div>
-            <div class="hidden md:flex items-center gap-12">
-                <a class="text-[#4F4443] hover:text-[#0073B2] hover:drop-shadow-[0_0_8px_rgba(165,226,255,0.6)] transition-all duration-300 font-body text-sm tracking-wide"
-                    href="#insights">Insights</a>
-                <a class="text-[#4F4443] hover:text-[#0073B2] hover:drop-shadow-[0_0_8px_rgba(165,226,255,0.6)] transition-all duration-300 font-body text-sm tracking-wide"
-                    href="#services">Services</a>
-                <a class="text-[#4F4443] hover:text-[#0073B2] hover:drop-shadow-[0_0_8px_rgba(165,226,255,0.6)] transition-all duration-300 font-body text-sm tracking-wide"
-                    href="#about">About Me</a>
-                <a class="text-[#4F4443] hover:text-[#0073B2] hover:drop-shadow-[0_0_8px_rgba(165,226,255,0.6)] transition-all duration-300 font-body text-sm tracking-wide"
-                    href="#experience">Experience</a>
+<body class="bg-surface-bg selection:bg-primary-light selection:text-surface-bg overflow-x-hidden">
+    
+    <nav class="fixed top-0 w-full z-50 bg-[#18181B]/90 backdrop-blur-xl border-b border-primary/20 shadow-[0_4px_30px_rgba(0,0,0,0.4)]">
+        <div class="flex justify-between items-center px-4 md:px-8 py-3 md:py-5 max-w-screen-2xl mx-auto relative z-50">
+            <div class="text-xl md:text-2xl font-serif tracking-tight text-text-main flex items-center gap-1 md:gap-2">
+                Inaara Touryani<span class="text-primary">.</span>
             </div>
-            <a href="#contact"
-                class="inline-block bg-[#A5E2FF] text-[#003350] px-8 py-2.5 rounded-full font-body font-bold transition-standard shadow-[0_0_15px_rgba(165,226,255,0.6)] hover:shadow-[0_0_25px_rgba(165,226,255,1)] hover:-translate-y-0.5 active:scale-95 text-center">Inquire</a>
+            
+            <div class="hidden md:flex items-center gap-12">
+                <a class="text-text-muted hover:text-primary transition-all duration-300 font-body text-sm tracking-wide" href="#insights">Insights</a>
+                <a class="text-text-muted hover:text-primary transition-all duration-300 font-body text-sm tracking-wide" href="#services">Services</a>
+                <a class="text-text-muted hover:text-primary transition-all duration-300 font-body text-sm tracking-wide" href="#about">About Me</a>
+                <a class="text-text-muted hover:text-primary transition-all duration-300 font-body text-sm tracking-wide" href="#experience">Experience</a>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <a href="#contact"
+                    class="inline-block bg-transparent border-2 border-primary text-primary px-4 py-1.5 md:px-8 md:py-2.5 text-sm md:text-base rounded-full font-body font-bold transition-standard hover:bg-primary hover:text-text-main hover:shadow-[0_8px_25px_rgba(199,31,95,0.3)] hover:-translate-y-0.5 active:scale-95 text-center whitespace-nowrap">
+                    Inquire
+                </a>
+                
+                <button id="mobileMenuToggle" class="md:hidden text-text-main p-1 hover:text-primary focus:outline-none transition-colors">
+                    <span class="material-symbols-outlined text-[28px]" id="menuIcon">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="md:hidden fixed inset-0 bg-[#18181B]/95 backdrop-blur-2xl flex flex-col items-center justify-center gap-8 opacity-0 pointer-events-none transition-all duration-300 z-40 h-screen">
+            <a class="mobile-link text-text-main hover:text-primary transition-colors text-2xl font-serif tracking-wide" href="#insights">Insights</a>
+            <a class="mobile-link text-text-main hover:text-primary transition-colors text-2xl font-serif tracking-wide" href="#services">Services</a>
+            <a class="mobile-link text-text-main hover:text-primary transition-colors text-2xl font-serif tracking-wide" href="#about">About Me</a>
+            <a class="mobile-link text-text-main hover:text-primary transition-colors text-2xl font-serif tracking-wide" href="#experience">Experience</a>
         </div>
     </nav>
+
     <main>
-        <section
-            class="relative max-w-screen-2xl mx-auto px-6 md:px-12 pt-40 pb-20 lg:grid lg:grid-cols-2 lg:gap-16 items-center">
-            
-            <div class="space-y-8 animate-fade-up">
-                <div
-                    class="inline-flex items-center gap-2 px-4 py-1.5 bg-[#A5E2FF]/20 border border-[#A5E2FF]/50 rounded-full text-[#004b73] text-xs font-bold tracking-wider uppercase shadow-[0_0_15px_rgba(165,226,255,0.4)]">
-                    <span class="material-symbols-outlined text-base">mail</span>
+        <section class="relative max-w-screen-2xl mx-auto px-6 md:px-12 pt-32 lg:pt-40 pb-20 flex flex-col lg:grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+            <div class="space-y-8 animate-fade-up order-2 lg:order-1 mt-4 lg:mt-0">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 border border-primary/30 rounded-full text-primary text-xs font-bold tracking-wider uppercase shadow-sm">
+                    <span class="material-symbols-outlined text-primary text-base">mail</span>
                     Email Marketing & CRM
                 </div>
-                <h1 class="text-5xl md:text-8xl leading-[1.05] text-on-surface tracking-tight font-medium"
-                    style="font-family: 'Roboto', sans-serif;">
+                <h1 class="text-5xl md:text-7xl leading-[1.05] text-text-main tracking-tight font-medium" style="font-family: 'Roboto', sans-serif;">
                     Data-driven emails <br /><span class="text-glow font-bold">that convert.</span>
                 </h1>
-                <p class="text-lg md:text-xl text-on-surface-variant font-body max-w-lg leading-relaxed">
-                    I specialize in drafting email copies, automation, and data-driven campaign optimization to build
-                    relationships and drive measurable engagement.
+                <p class="text-lg md:text-xl text-text-muted font-body max-w-lg leading-relaxed">
+                    I specialize in drafting email copies, automation, and data-driven campaign optimization to build relationships and drive measurable engagement.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                    <a href="#contact"
-                        class="inline-block bg-[#A5E2FF] text-[#003350] px-10 py-4 rounded-full font-bold text-lg shadow-[0_0_20px_rgba(165,226,255,0.6)] transition-standard hover:shadow-[0_0_35px_rgba(165,226,255,1)] hover:-translate-y-1 active:scale-95 text-center">Partner
-                        With Me</a>
-                    <a href="#services"
-                        class="inline-block border-2 border-[#A5E2FF] text-[#004B73] px-10 py-4 rounded-full font-bold text-lg hover:bg-[#A5E2FF]/10 hover:shadow-[0_0_20px_rgba(165,226,255,0.4)] transition-standard active:scale-95 text-center">View
-                        My Work</a>
+                    <a href="#contact" class="inline-block bg-primary text-text-main px-10 py-4 rounded-full font-bold text-lg shadow-[0_4px_15px_rgba(199,31,95,0.3)] transition-standard hover:shadow-[0_8px_25px_rgba(199,31,95,0.5)] hover:-translate-y-1 active:scale-95 text-center">
+                        Partner With Me
+                    </a>
+                    <a href="#services" class="inline-block border-2 border-text-muted text-text-muted px-10 py-4 rounded-full font-bold text-lg hover:border-primary hover:text-primary transition-standard active:scale-95 text-center">
+                        View My Work
+                    </a>
                 </div>
             </div>
-            
-            <div class="mt-16 lg:mt-0 flex justify-center animate-fade-up" style="animation-delay: 0.2s;">
-                <div class="relative w-full max-w-md">
-                    <div class="relative z-10 w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-[0_20px_60px_rgba(165,226,255,0.5)] ring-4 ring-[#A5E2FF]/30 animate-float">
-                        <img alt="Inaara in studio" class="w-full h-full object-cover" src="images/inraimage.jpg" />
-                    </div>
-                    
-                   <div
-                class="absolute z-20 glass-card p-4 rounded-2xl flex items-center gap-3 w-max h-fit -bottom-6 left-1/2 -translate-x-1/2 md:bottom-auto md:top-1/4 md:-left-12 md:translate-x-0 md:-ml-[45px] animate-float" style="animation-delay: 0.5s;">
-                <div class="w-10 h-10 rounded-full bg-[#A5E2FF]/30 flex items-center justify-center shadow-[0_0_15px_rgba(165,226,255,0.6)]">
-                    <span class="material-symbols-outlined text-[#004B73]"
-                        style="font-variation-settings: 'wght' 400">workspace_premium</span>
+
+            <div class="relative flex justify-center animate-fade-up order-1 lg:order-2 w-full max-w-md mx-auto" style="animation-delay: 0.2s;">
+                <div class="relative z-10 w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-[0_15px_40px_rgba(0,0,0,0.6)] ring-4 ring-primary/20 animate-float">
+                    <img alt="Inaara Touryani" class="w-full h-full object-cover" src="images/inraimage.jpg"
+                        onerror="this.onerror=null; this.src='https://via.placeholder.com/400x500/27272A/C71F5F?text=Inaara+Touryani'" />
                 </div>
-                <div>
-                    <div class="text-[10px] text-[#004B73] font-bold uppercase tracking-tighter">Impact
+
+                <div class="absolute z-20 glass-card p-3 sm:p-4 rounded-2xl flex items-center justify-center gap-3 w-max max-w-[90%] h-fit -bottom-6 left-0 right-0 mx-auto md:w-max md:max-w-none md:bottom-auto md:top-1/4 md:right-auto md:-left-12 lg:-left-32 md:mx-0 animate-float"
+                    style="animation-delay: 0.5s;">
+                    <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center shadow-sm shrink-0">
+                        <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'wght' 400">workspace_premium</span>
                     </div>
-                    <div class="text-sm font-bold text-[#003350]">Top 1% Creator</div>
-                </div>
-            </div>
+                    <div>
+                        <div class="text-[10px] text-text-muted font-bold uppercase tracking-tighter">Impact</div>
+                        <div class="text-sm font-bold text-text-main truncate">Top 1% Creator</div>
+                    </div>
                 </div>
             </div>
 
         </section>
-        
-        <section id="experience" class="py-10 bg-[#e6f7ff]/30 border-y border-[#A5E2FF]/20 overflow-hidden relative">
-            <div class="absolute inset-0 bg-gradient-to-r from-[#A5E2FF]/5 via-transparent to-[#A5E2FF]/5"></div>
-            <div
-                class="max-w-screen-2xl mx-auto px-6 md:px-8 flex flex-col md:flex-row items-center gap-8 md:gap-16 lg:gap-20 opacity-80 hover:opacity-100 transition-standard duration-500">
 
-                <div class="flex items-center gap-5 shrink-0 relative z-10 md:min-w-[320px]">
-                    <div
-                        class="w-14 h-14 rounded-full border border-[#A5E2FF] flex items-center justify-center bg-[#A5E2FF]/10 shadow-[0_0_15px_rgba(165,226,255,0.5)] shrink-0">
-                        <span class="material-symbols-outlined text-[#0073B2] text-[28px] drop-shadow-[0_0_5px_#A5E2FF]"
-                            style="font-variation-settings: 'wght' 300;">insights</span>
+        <section id="experience" class="py-10 bg-surface-alt border-y border-primary/20 overflow-hidden relative">
+            <div class="absolute inset-0 bg-gradient-to-r from-surface-alt via-transparent to-surface-alt z-10 pointer-events-none"></div>
+            <div class="max-w-screen-2xl mx-auto px-6 md:px-8 flex flex-col md:flex-row items-center gap-8 md:gap-16 lg:gap-20 opacity-80 hover:opacity-100 transition-standard duration-500 relative z-0">
+
+                <div class="flex items-center gap-5 shrink-0 relative z-20 md:min-w-[320px]">
+                    <div class="w-14 h-14 rounded-full border border-primary/40 flex items-center justify-center bg-primary/10 shadow-[0_0_15px_rgba(199,31,95,0.2)] shrink-0">
+                        <span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'wght' 300;">insights</span>
                     </div>
-
                     <div class="flex flex-col justify-center">
-                        <span class="text-[15px] font-serif text-[#0073B2] font-semibold leading-tight mb-1">Featured & Worked In</span>
-                        <span
-                            class="text-[14px] font-bold uppercase tracking-[0.25em] text-[#004b73] leading-tight">Global
-                            Recognition</span>
+                        <span class="text-[15px] font-serif text-text-main font-semibold leading-tight mb-1">Featured & Worked In</span>
+                        <span class="text-[14px] font-bold uppercase tracking-[0.25em] text-primary leading-tight">Global Recognition</span>
                     </div>
-
-                    <div
-                        class="hidden md:block w-px h-14 bg-gradient-to-b from-transparent via-[#A5E2FF] to-transparent ml-auto shadow-[0_0_10px_#A5E2FF]">
-                    </div>
+                    <div class="hidden md:block w-px h-14 bg-gradient-to-b from-transparent via-primary/50 to-transparent ml-auto"></div>
                 </div>
 
-                <div class="relative flex overflow-hidden w-full mask-fade-edges">
+                <div class="relative flex overflow-hidden w-full mask-fade-edges z-0">
                     <div class="flex w-fit animate-marquee-left hover:pause-animation">
-                        <div
-                            class="flex shrink-0 items-center gap-12 px-6 font-serif text-2xl md:text-3xl text-[#003350] whitespace-nowrap">
-                            <span class="hover:text-[#0073B2] hover:drop-shadow-[0_0_8px_#A5E2FF] transition-all">HubSpot</span>
-                            <div class="w-2 h-2 rotate-45 bg-[#A5E2FF] shadow-[0_0_8px_#A5E2FF]"></div>
-
-                            <span class="hover:text-[#0073B2] hover:drop-shadow-[0_0_8px_#A5E2FF] transition-all">Dot Digital</span>
-                            <div class="w-2 h-2 rotate-45 bg-[#A5E2FF] shadow-[0_0_8px_#A5E2FF]"></div>
-
-                            <span class="hover:text-[#0073B2] hover:drop-shadow-[0_0_8px_#A5E2FF] transition-all">Leigh Day</span>
-                            <div class="w-2 h-2 rotate-45 bg-[#A5E2FF] shadow-[0_0_8px_#A5E2FF]"></div>
-
-                            <span class="hover:text-[#0073B2] hover:drop-shadow-[0_0_8px_#A5E2FF] transition-all">K-Electric</span>
-                            <div class="w-2 h-2 rotate-45 bg-[#A5E2FF] shadow-[0_0_8px_#A5E2FF]"></div>
+                        <div class="flex shrink-0 items-center gap-12 px-6 font-serif text-2xl md:text-3xl text-text-muted whitespace-nowrap">
+                            <span class="hover:text-primary transition-all cursor-default">HubSpot</span><div class="w-2 h-2 rotate-45 bg-primary"></div>
+                            <span class="hover:text-primary transition-all cursor-default">Dot Digital</span><div class="w-2 h-2 rotate-45 bg-primary"></div>
+                            <span class="hover:text-primary transition-all cursor-default">Leigh Day</span><div class="w-2 h-2 rotate-45 bg-primary"></div>
+                            <span class="hover:text-primary transition-all cursor-default">K-Electric</span><div class="w-2 h-2 rotate-45 bg-primary"></div>
                         </div>
-
-                        <div
-                            class="flex shrink-0 items-center gap-12 px-6 font-serif text-2xl md:text-3xl text-[#003350] whitespace-nowrap">
-                            <span class="hover:text-[#0073B2] hover:drop-shadow-[0_0_8px_#A5E2FF] transition-all">HubSpot</span>
-                            <div class="w-2 h-2 rotate-45 bg-[#A5E2FF] shadow-[0_0_8px_#A5E2FF]"></div>
-
-                            <span class="hover:text-[#0073B2] hover:drop-shadow-[0_0_8px_#A5E2FF] transition-all">Dot Digital</span>
-                            <div class="w-2 h-2 rotate-45 bg-[#A5E2FF] shadow-[0_0_8px_#A5E2FF]"></div>
-
-                            <span class="hover:text-[#0073B2] hover:drop-shadow-[0_0_8px_#A5E2FF] transition-all">Leigh Day</span>
-                            <div class="w-2 h-2 rotate-45 bg-[#A5E2FF] shadow-[0_0_8px_#A5E2FF]"></div>
-
-                            <span class="hover:text-[#0073B2] hover:drop-shadow-[0_0_8px_#A5E2FF] transition-all">K-Electric</span>
-                            <div class="w-2 h-2 rotate-45 bg-[#A5E2FF] shadow-[0_0_8px_#A5E2FF]"></div>
+                        <div class="flex shrink-0 items-center gap-12 px-6 font-serif text-2xl md:text-3xl text-text-muted whitespace-nowrap">
+                            <span class="hover:text-primary transition-all cursor-default">HubSpot</span><div class="w-2 h-2 rotate-45 bg-primary"></div>
+                            <span class="hover:text-primary transition-all cursor-default">Dot Digital</span><div class="w-2 h-2 rotate-45 bg-primary"></div>
+                            <span class="hover:text-primary transition-all cursor-default">Leigh Day</span><div class="w-2 h-2 rotate-45 bg-primary"></div>
+                            <span class="hover:text-primary transition-all cursor-default">K-Electric</span><div class="w-2 h-2 rotate-45 bg-primary"></div>
                         </div>
                     </div>
                 </div>
 
             </div>
         </section>
-        
-        <section id="about"
-            class="max-w-screen-2xl mx-auto px-6 md:px-12 py-24 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            <div class="lg:col-span-5 relative">
-                <div class="absolute inset-0 bg-[#A5E2FF] blur-[80px] opacity-30 rounded-full scale-90"></div>
-                <div class="rounded-3xl overflow-hidden aspect-[4/5] shadow-[0_15px_40px_rgba(165,226,255,0.5)] ring-2 ring-[#A5E2FF]/30 relative z-10">
-                    <img alt="Creative process" class="w-full h-full object-cover" src="images/inraasecond.jfif" />
-                    <div class="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-3xl"></div>
+
+        <section id="about" class="max-w-screen-2xl mx-auto px-6 md:px-12 py-24 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+
+            <div class="lg:col-span-5 relative flex justify-center animate-fade-up">
+                <div class="relative w-full max-w-md mx-auto">
+                    <div class="absolute inset-0 bg-primary/20 blur-[80px] rounded-full scale-90"></div>
+
+                    <div class="relative z-10 w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-[0_15px_40px_rgba(0,0,0,0.6)] ring-4 ring-primary/30 animate-float">
+                        <img alt="Creative process" class="w-full h-full object-cover" src="images/inraasecond.jfif"
+                            onerror="this.onerror=null; this.src='https://via.placeholder.com/400x500/27272A/C71F5F?text=Creative+Process'" />
+                        <div class="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-3xl pointer-events-none"></div>
+                    </div>
+
+                    <div class="absolute z-20 glass-card p-3 sm:p-4 rounded-2xl flex items-center justify-center gap-3 w-max max-w-[90%] h-fit -bottom-6 left-0 right-0 mx-auto md:w-max md:max-w-none md:bottom-auto md:top-1/4 md:left-auto md:-right-12 lg:-right-24 md:mx-0 animate-float"
+                        style="animation-delay: 0.5s;">
+                        <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center shadow-sm shrink-0">
+                            <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'wght' 400">menu_book</span>
+                        </div>
+                        <div>
+                            <div class="text-[10px] text-text-muted font-bold uppercase tracking-tighter">Email & CRM</div>
+                            <div class="text-sm font-bold text-text-main truncate">Lifecycle Marketing</div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="lg:col-span-7 space-y-10">
-                <h2 class="text-4xl md:text-5xl font-serif text-[#003350] leading-tight">Mastering <span class="text-glow">deliverability</span> and
-                    lifecycle marketing.</h2>
-                <div class="space-y-6 text-lg text-on-surface-variant leading-relaxed font-body">
-                    <p>If your email strategy is just newsletters, you’re missing the point. Newsletters inform, but
-                        lifecycle emails guide and convert. The real value is in sending the right email at the right
-                        time.
-                    </p>
-                    <p>I build behavioral-triggered CRM workflows and end-to-end campaigns that increase qualified
-                        sign-ups and drive measurable engagement. We work at the intersection of data analysis,
-                        strategy, and targeted content.</p>
+
+            <div class="lg:col-span-7 space-y-10 animate-fade-up" style="animation-delay: 0.2s;">
+                <h2 class="text-4xl md:text-5xl font-serif text-text-main leading-tight">Mastering <span class="text-glow">deliverability</span> and lifecycle marketing.</h2>
+                <div class="space-y-6 text-lg text-text-muted leading-relaxed font-body">
+                    <p>If your email strategy is just newsletters, you’re missing the point. Newsletters inform, but lifecycle emails guide and convert. The real value is in sending the right email at the right time.</p>
+                    <p>I build behavioral-triggered CRM workflows and end-to-end campaigns that increase qualified sign-ups and drive measurable engagement. We work at the intersection of data analysis, strategy, and targeted content.</p>
                 </div>
             </div>
         </section>
 
-        <section id="insights" class="bg-[#f2fbff] py-28 md:py-32 border-y border-[#A5E2FF]/30">
-            <div class="max-w-4xl mx-auto text-center mb-20 px-6 md:px-8">
-                <h2 class="text-4xl md:text-5xl lg:text-[56px] text-[#003350] mb-6 tracking-tight leading-tight"
-                    style="font-family: 'Playfair Display', serif;">Beyond the basic newsletter.</h2>
-                <p class="text-[#004B73] text-lg md:text-xl leading-[1.6] max-w-2xl mx-auto"
-                    style="font-family: 'Inter', sans-serif;">Stop sending one message to everyone. Deliver messaging
-                    based on the user's specific journey.</p>
+        <section id="insights" class="bg-surface-alt py-24 md:py-32 border-y border-primary/20 relative overflow-hidden">
+            <div class="max-w-4xl mx-auto text-center mb-16 md:mb-20 px-6 md:px-8 relative z-20">
+                <h2 class="text-4xl md:text-5xl lg:text-[56px] text-text-main mb-6 tracking-tight leading-tight" style="font-family: 'Playfair Display', serif;">Beyond the basic newsletter.</h2>
+                <p class="text-text-muted text-lg md:text-xl leading-[1.6] max-w-2xl mx-auto" style="font-family: 'Inter', sans-serif;">Stop sending one message to everyone. Deliver messaging based on the user's specific journey.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto px-6 md:px-12">
-                <div
-                    class="bg-[#FFFFFF] p-8 md:p-10 lg:p-12 rounded-[16px] border border-[#A5E2FF]/40 shadow-[0_8px_30px_rgba(165,226,255,0.15)] hover:shadow-[0_20px_40px_rgba(165,226,255,0.4)] hover:-translate-y-2 transition-all duration-300 ease-out group">
-                    <div
-                        class="w-14 h-14 rounded-2xl bg-[#A5E2FF]/20 flex items-center justify-center mb-8 mx-auto md:mx-0 group-hover:bg-[#A5E2FF]/40 group-hover:shadow-[0_0_20px_rgba(165,226,255,0.6)] transition-all">
-                        <span class="material-symbols-outlined text-[#0073B2] text-[28px]"
-                            style="font-variation-settings: 'wght' 200">mark_email_read</span>
+            <div class="relative max-w-7xl mx-auto px-6 md:px-12">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 relative z-10 items-stretch">
+                    
+                    <div class="bg-surface-light p-8 md:p-10 lg:p-12 rounded-[16px] border border-primary/20 shadow-[0_8px_30px_rgba(0,0,0,0.6)] hover:shadow-[0_15px_40px_rgba(199,31,95,0.15)] hover:border-primary hover:-translate-y-2 transition-all duration-300 ease-out group">
+                        <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 mx-auto md:mx-0 group-hover:bg-primary/20 group-hover:shadow-[0_0_15px_rgba(199,31,95,0.4)] transition-all">
+                            <span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'wght' 200">mark_email_read</span>
+                        </div>
+                        <h3 class="text-[26px] text-text-main mb-4 text-center md:text-left tracking-tight" style="font-family: 'Playfair Display', serif;">Inbox Deliverability</h3>
+                        <p class="text-text-muted text-base leading-[1.6] text-center md:text-left" style="font-family: 'Inter', sans-serif;">Emails landing in SPAM or Promotions? I optimize sender reputation, domain trust, and inbox warming to ensure you are seen.</p>
                     </div>
-                    <h3 class="text-[26px] text-[#003350] mb-4 text-center md:text-left tracking-tight"
-                        style="font-family: 'Playfair Display', serif;">Inbox Deliverability</h3>
-                    <p class="text-[#4B5563] text-base leading-[1.6] text-center md:text-left"
-                        style="font-family: 'Inter', sans-serif;">Emails landing in SPAM or Promotions? I optimize
-                        sender reputation, domain trust, and inbox warming to ensure you are seen.</p>
-                </div>
 
-                <div
-                    class="bg-[#FFFFFF] p-8 md:p-10 lg:p-12 rounded-[16px] border border-[#A5E2FF]/40 shadow-[0_8px_30px_rgba(165,226,255,0.15)] hover:shadow-[0_20px_40px_rgba(165,226,255,0.4)] hover:-translate-y-2 transition-all duration-300 ease-out group">
-                    <div
-                        class="w-14 h-14 rounded-2xl bg-[#A5E2FF]/20 flex items-center justify-center mb-8 mx-auto md:mx-0 group-hover:bg-[#A5E2FF]/40 group-hover:shadow-[0_0_20px_rgba(165,226,255,0.6)] transition-all">
-                        <span class="material-symbols-outlined text-[#0073B2] text-[28px]"
-                            style="font-variation-settings: 'wght' 200">account_tree</span>
+                    <div class="bg-surface-light p-8 md:p-10 lg:p-12 rounded-[16px] border border-primary/20 shadow-[0_8px_30px_rgba(0,0,0,0.6)] hover:shadow-[0_15px_40px_rgba(199,31,95,0.15)] hover:border-primary hover:-translate-y-2 transition-all duration-300 ease-out group">
+                        <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 mx-auto md:mx-0 group-hover:bg-primary/20 group-hover:shadow-[0_0_15px_rgba(199,31,95,0.4)] transition-all">
+                            <span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'wght' 200">account_tree</span>
+                        </div>
+                        <h3 class="text-[26px] text-text-main mb-4 text-center md:text-left tracking-tight" style="font-family: 'Playfair Display', serif;">Lifecycle Marketing</h3>
+                        <p class="text-text-muted text-base leading-[1.6] text-center md:text-left" style="font-family: 'Inter', sans-serif;">Onboarding sequences, re-engagement flows, and follow-ups triggered by actual user behavior, not just scheduled blasts.</p>
                     </div>
-                    <h3 class="text-[26px] text-[#003350] mb-4 text-center md:text-left tracking-tight"
-                        style="font-family: 'Playfair Display', serif;">Lifecycle Marketing</h3>
-                    <p class="text-[#4B5563] text-base leading-[1.6] text-center md:text-left"
-                        style="font-family: 'Inter', sans-serif;">Onboarding sequences, re-engagement flows, and
-                        follow-ups triggered by actual user behavior, not just scheduled blasts.</p>
-                </div>
 
-                <div
-                    class="bg-[#FFFFFF] p-8 md:p-10 lg:p-12 rounded-[16px] border border-[#A5E2FF]/40 shadow-[0_8px_30px_rgba(165,226,255,0.15)] hover:shadow-[0_20px_40px_rgba(165,226,255,0.4)] hover:-translate-y-2 transition-all duration-300 ease-out group">
-                    <div
-                        class="w-14 h-14 rounded-2xl bg-[#A5E2FF]/20 flex items-center justify-center mb-8 mx-auto md:mx-0 group-hover:bg-[#A5E2FF]/40 group-hover:shadow-[0_0_20px_rgba(165,226,255,0.6)] transition-all">
-                        <span class="material-symbols-outlined text-[#0073B2] text-[28px]"
-                            style="font-variation-settings: 'wght' 200">analytics</span>
+                    <div class="bg-surface-light p-8 md:p-10 lg:p-12 rounded-[16px] border border-primary/20 shadow-[0_8px_30px_rgba(0,0,0,0.6)] hover:shadow-[0_15px_40px_rgba(199,31,95,0.15)] hover:border-primary hover:-translate-y-2 transition-all duration-300 ease-out group">
+                        <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 mx-auto md:mx-0 group-hover:bg-primary/20 group-hover:shadow-[0_0_15px_rgba(199,31,95,0.4)] transition-all">
+                            <span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'wght' 200">analytics</span>
+                        </div>
+                        <h3 class="text-[26px] text-text-main mb-4 text-center md:text-left tracking-tight" style="font-family: 'Playfair Display', serif;">Data-Driven Strategy</h3>
+                        <p class="text-text-muted text-base leading-[1.6] text-center md:text-left" style="font-family: 'Inter', sans-serif;">Translating lifecycle KPIs into actionable targets through structured A/B testing to significantly improve open rates and CTR.</p>
                     </div>
-                    <h3 class="text-[26px] text-[#003350] mb-4 text-center md:text-left tracking-tight"
-                        style="font-family: 'Playfair Display', serif;">Data-Driven Strategy</h3>
-                    <p class="text-[#4B5563] text-base leading-[1.6] text-center md:text-left"
-                        style="font-family: 'Inter', sans-serif;">Translating lifecycle KPIs into actionable targets
-                        through structured A/B testing to significantly improve open rates and CTR.</p>
+
                 </div>
             </div>
         </section>
 
         <section id="services" class="max-w-screen-2xl mx-auto px-6 md:px-12 py-24 relative">
-             <div class="absolute left-0 top-1/2 w-72 h-72 bg-[#A5E2FF]/20 blur-[100px] rounded-full -z-10"></div>
+            <div class="absolute left-0 top-1/2 w-72 h-72 bg-primary/10 blur-[100px] rounded-full -z-10"></div>
             <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
                 <div class="max-w-xl">
-                    <span
-                        class="text-[#0073B2] font-bold tracking-[0.2em] uppercase text-[10px] mb-4 block drop-shadow-[0_0_5px_#A5E2FF]">Methodology</span>
-                    <h2 class="text-5xl md:text-6xl font-serif text-[#003350] leading-tight">End-to-End Campaign <br /><span
-                            class="font-medium text-glow">Delivery.</span></h2>
+                    <span class="text-primary font-bold tracking-[0.2em] uppercase text-[10px] mb-4 block">Methodology</span>
+                    <h2 class="text-5xl md:text-6xl font-serif text-text-main leading-tight">End-to-End Campaign <br /><span class="font-medium text-glow">Delivery.</span></h2>
                 </div>
-                <p class="text-gray-500 text-lg max-w-xs md:text-right border-r-2 border-[#A5E2FF] pr-6 shadow-[2px_0_10px_-2px_rgba(165,226,255,0.8)]">
-                    Measurable value through structured decision making.
-                </p>
+                <p class="text-text-muted text-lg max-w-xs md:text-right border-r-2 border-primary pr-6">Measurable value through structured decision making.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-                <div
-                    class="group bg-white border border-[#A5E2FF]/40 rounded-3xl p-10 flex flex-col justify-between min-h-[440px] shadow-[0_5px_20px_rgba(165,226,255,0.1)] hover:shadow-[0_15px_35px_rgba(165,226,255,0.5)] hover:border-[#A5E2FF] transition-all duration-500 hover:-translate-y-3">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+                <div class="group bg-surface-light border border-primary/20 rounded-3xl p-8 md:p-10 flex flex-col justify-between min-h-[400px] md:min-h-[440px] shadow-[0_5px_20px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_35px_rgba(199,31,95,0.15)] hover:border-primary transition-all duration-500 hover:-translate-y-3">
                     <div>
-                        <div
-                            class="w-14 h-14 mb-8 flex items-center justify-center rounded-xl bg-gradient-to-br from-[#A5E2FF]/50 to-[#A5E2FF]/10 transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(165,226,255,0.8)]">
-                            <span
-                                class="material-symbols-outlined text-[#0073B2] text-4xl group-hover:text-[#003350]">campaign</span>
+                        <div class="w-14 h-14 mb-8 flex items-center justify-center rounded-xl bg-gradient-to-br from-primary/30 to-primary/5 transition-all duration-500 group-hover:scale-110">
+                            <span class="material-symbols-outlined text-primary text-4xl">campaign</span>
                         </div>
-                        <h3 class="text-2xl font-serif mb-4 text-[#003350]">CRM Strategy</h3>
-                        <p class="text-gray-600 text-sm leading-relaxed">Planning and delivering automated journeys
-                            using personalized content and behavioral triggers via HubSpot & Dot Digital.</p>
+                        <h3 class="text-2xl font-serif mb-4 text-text-main">CRM Strategy</h3>
+                        <p class="text-text-muted text-sm leading-relaxed">Planning and delivering automated journeys using personalized content and behavioral triggers via HubSpot & Dot Digital.</p>
                     </div>
-                    <a href="#contact"
-                        class="inline-flex mt-8 text-[#0073B2] font-bold items-center gap-2 group-hover:text-[#A5E2FF] group-hover:drop-shadow-[0_0_8px_#A5E2FF] group-hover:translate-x-1 transition-all duration-300">
-                        Let's talk
-                        <span
-                            class="material-symbols-outlined text-xl -rotate-[30deg] translate-y-1 group-hover:translate-x-2 group-hover:translate-y-2">arrow_downward</span>
+                    <a href="#contact" class="inline-flex mt-8 text-primary font-bold items-center gap-2 group-hover:translate-x-1 transition-all duration-300">
+                        Let's talk <span class="material-symbols-outlined text-xl -rotate-[30deg] translate-y-1 group-hover:translate-x-2 group-hover:translate-y-2">arrow_downward</span>
                     </a>
                 </div>
 
-                <div
-                    class="group bg-white border border-[#A5E2FF]/40 rounded-3xl p-10 flex flex-col justify-between min-h-[440px] shadow-[0_5px_20px_rgba(165,226,255,0.1)] hover:shadow-[0_15px_35px_rgba(165,226,255,0.5)] hover:border-[#A5E2FF] transition-all duration-500 hover:-translate-y-3">
+                <div class="group bg-surface-light border border-primary/20 rounded-3xl p-8 md:p-10 flex flex-col justify-between min-h-[400px] md:min-h-[440px] shadow-[0_5px_20px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_35px_rgba(199,31,95,0.15)] hover:border-primary transition-all duration-500 hover:-translate-y-3">
                     <div>
-                        <div
-                            class="w-14 h-14 mb-8 flex items-center justify-center rounded-xl bg-gradient-to-br from-[#A5E2FF]/50 to-[#A5E2FF]/10 transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(165,226,255,0.8)]">
-                            <span
-                                class="material-symbols-outlined text-[#0073B2] text-4xl group-hover:text-[#003350]">monitoring</span>
+                        <div class="w-14 h-14 mb-8 flex items-center justify-center rounded-xl bg-gradient-to-br from-primary/30 to-primary/5 transition-all duration-500 group-hover:scale-110">
+                            <span class="material-symbols-outlined text-primary text-4xl">monitoring</span>
                         </div>
-                        <h3 class="text-2xl font-serif mb-4 text-[#003350]">Performance Analytics</h3>
-                        <p class="text-gray-600 text-sm leading-relaxed">Building GA4 and CRM dashboards to monitor KPIs
-                            like open rates and conversions to generate actionable insights.</p>
+                        <h3 class="text-2xl font-serif mb-4 text-text-main">Performance Analytics</h3>
+                        <p class="text-text-muted text-sm leading-relaxed">Building GA4 and CRM dashboards to monitor KPIs like open rates and conversions to generate actionable insights.</p>
                     </div>
-                    <a href="#contact"
-                        class="inline-flex mt-8 text-[#0073B2] font-bold items-center gap-2 group-hover:text-[#A5E2FF] group-hover:drop-shadow-[0_0_8px_#A5E2FF] group-hover:translate-x-1 transition-all duration-300">
-                        Let's talk
-                        <span
-                            class="material-symbols-outlined text-xl -rotate-[30deg] translate-y-1 group-hover:translate-x-2 group-hover:translate-y-2">arrow_downward</span>
+                    <a href="#contact" class="inline-flex mt-8 text-primary font-bold items-center gap-2 group-hover:translate-x-1 transition-all duration-300">
+                        Let's talk <span class="material-symbols-outlined text-xl -rotate-[30deg] translate-y-1 group-hover:translate-x-2 group-hover:translate-y-2">arrow_downward</span>
                     </a>
                 </div>
 
-                <div
-                    class="group bg-white border border-[#A5E2FF]/40 rounded-3xl p-10 flex flex-col justify-between min-h-[440px] shadow-[0_5px_20px_rgba(165,226,255,0.1)] hover:shadow-[0_15px_35px_rgba(165,226,255,0.5)] hover:border-[#A5E2FF] transition-all duration-500 hover:-translate-y-3">
+                <div class="group bg-surface-light border border-primary/20 rounded-3xl p-8 md:p-10 flex flex-col justify-between min-h-[400px] md:min-h-[440px] shadow-[0_5px_20px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_35px_rgba(199,31,95,0.15)] hover:border-primary transition-all duration-500 hover:-translate-y-3">
                     <div>
-                        <div
-                            class="w-14 h-14 mb-8 flex items-center justify-center rounded-xl bg-gradient-to-br from-[#A5E2FF]/50 to-[#A5E2FF]/10 transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(165,226,255,0.8)]">
-                            <span
-                                class="material-symbols-outlined text-[#0073B2] text-4xl group-hover:text-[#003350]">experiment</span>
+                        <div class="w-14 h-14 mb-8 flex items-center justify-center rounded-xl bg-gradient-to-br from-primary/30 to-primary/5 transition-all duration-500 group-hover:scale-110">
+                            <span class="material-symbols-outlined text-primary text-4xl">experiment</span>
                         </div>
-                        <h3 class="text-2xl font-serif mb-4 text-[#003350]">A/B Testing</h3>
-                        <p class="text-gray-600 text-sm leading-relaxed">Executing structured tests across subject
-                            lines, layouts, and CTAs, consistently achieving 25-30% higher engagement.</p>
+                        <h3 class="text-2xl font-serif mb-4 text-text-main">A/B Testing</h3>
+                        <p class="text-text-muted text-sm leading-relaxed">Executing structured tests across subject lines, layouts, and CTAs, consistently achieving 25-30% higher engagement.</p>
                     </div>
-                    <a href="#contact"
-                        class="inline-flex mt-8 text-[#0073B2] font-bold items-center gap-2 group-hover:text-[#A5E2FF] group-hover:drop-shadow-[0_0_8px_#A5E2FF] group-hover:translate-x-1 transition-all duration-300">
-                        Let's talk
-                        <span
-                            class="material-symbols-outlined text-xl -rotate-[30deg] translate-y-1 group-hover:translate-x-2 group-hover:translate-y-2">arrow_downward</span>
+                    <a href="#contact" class="inline-flex mt-8 text-primary font-bold items-center gap-2 group-hover:translate-x-1 transition-all duration-300">
+                        Let's talk <span class="material-symbols-outlined text-xl -rotate-[30deg] translate-y-1 group-hover:translate-x-2 group-hover:translate-y-2">arrow_downward</span>
                     </a>
                 </div>
 
-                <div
-                    class="group bg-white border border-[#A5E2FF]/40 rounded-3xl p-10 flex flex-col justify-between min-h-[440px] shadow-[0_5px_20px_rgba(165,226,255,0.1)] hover:shadow-[0_15px_35px_rgba(165,226,255,0.5)] hover:border-[#A5E2FF] transition-all duration-500 hover:-translate-y-3">
+                <div class="group bg-surface-light border border-primary/20 rounded-3xl p-8 md:p-10 flex flex-col justify-between min-h-[400px] md:min-h-[440px] shadow-[0_5px_20px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_35px_rgba(199,31,95,0.15)] hover:border-primary transition-all duration-500 hover:-translate-y-3">
                     <div>
-                        <div
-                            class="w-14 h-14 mb-8 flex items-center justify-center rounded-xl bg-gradient-to-br from-[#A5E2FF]/50 to-[#A5E2FF]/10 transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(165,226,255,0.8)]">
-                            <span
-                                class="material-symbols-outlined text-[#0073B2] text-4xl group-hover:text-[#003350]">record_voice_over</span>
+                        <div class="w-14 h-14 mb-8 flex items-center justify-center rounded-xl bg-gradient-to-br from-primary/30 to-primary/5 transition-all duration-500 group-hover:scale-110">
+                            <span class="material-symbols-outlined text-primary text-4xl">record_voice_over</span>
                         </div>
-                        <h3 class="text-2xl font-serif mb-4 text-[#003350]">Personal Branding</h3>
-                        <p class="text-gray-600 text-sm leading-relaxed">Ranked #1 Legal LinkedIn Influencer, helping
-                            traditional industries build trust through authentic, human storytelling.</p>
+                        <h3 class="text-2xl font-serif mb-4 text-text-main">Personal Branding</h3>
+                        <p class="text-text-muted text-sm leading-relaxed">Ranked #1 Legal LinkedIn Influencer, helping traditional industries build trust through authentic, human storytelling.</p>
                     </div>
-                    <a href="#contact"
-                        class="inline-flex mt-8 text-[#0073B2] font-bold items-center gap-2 group-hover:text-[#A5E2FF] group-hover:drop-shadow-[0_0_8px_#A5E2FF] group-hover:translate-x-1 transition-all duration-300">
-                        Let's talk
-                        <span
-                            class="material-symbols-outlined text-xl -rotate-[30deg] translate-y-1 group-hover:translate-x-2 group-hover:translate-y-2">arrow_downward</span>
+                    <a href="#contact" class="inline-flex mt-8 text-primary font-bold items-center gap-2 group-hover:translate-x-1 transition-all duration-300">
+                        Let's talk <span class="material-symbols-outlined text-xl -rotate-[30deg] translate-y-1 group-hover:translate-x-2 group-hover:translate-y-2">arrow_downward</span>
                     </a>
                 </div>
             </div>
         </section>
 
-        <section class="py-24 relative overflow-hidden bg-[#FAF9F7] border-y border-[#A5E2FF]/20">
-            <div class="absolute inset-0 bg-gradient-to-br from-[#A5E2FF]/10 via-transparent to-[#e6f7ff]/50 -z-10"></div>
-            <div class="absolute left-1/4 top-1/4 w-[400px] h-[400px] bg-[#A5E2FF]/20 blur-[100px] rounded-full -z-10"></div>
-            <div class="absolute right-1/4 bottom-1/4 w-[400px] h-[400px] bg-[#0073B2]/10 blur-[100px] rounded-full -z-10"></div>
-            
+        <section class="py-24 relative overflow-hidden bg-surface-alt border-y border-primary/20">
+            <div class="absolute inset-0 bg-gradient-to-br from-surface-alt via-transparent to-primary/5 -z-10"></div>
+
             <div class="max-w-screen-2xl mx-auto px-6 md:px-8 mb-16 text-center relative z-10">
-                <span class="text-[#0073B2] font-bold uppercase tracking-[0.3em] text-[10px] drop-shadow-[0_0_5px_rgba(165,226,255,0.5)]">Testimonials</span>
-                <h2 class="text-4xl md:text-5xl font-serif text-[#003350] mt-4">What people are saying</h2>
+                <span class="text-primary font-bold uppercase tracking-[0.3em] text-[10px]">Testimonials</span>
+                <h2 class="text-4xl md:text-5xl font-serif text-text-main mt-4">What leaders are saying</h2>
             </div>
 
             <div class="relative flex overflow-hidden w-full mask-fade-edges pb-6">
                 <div class="flex w-max animate-marquee-right hover:pause-animation">
                     <div class="flex shrink-0">
-                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-white p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(165,226,255,0.15)] hover:shadow-[0_15px_40px_rgba(165,226,255,0.4)] border border-[#A5E2FF]/30 hover:border-[#A5E2FF] transition-all duration-300 mx-4">
-                            <div class="flex text-[#0073B2] mb-4 gap-1 drop-shadow-[0_0_2px_#A5E2FF]">
+                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-surface-light p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_40px_rgba(199,31,95,0.15)] border border-primary/10 hover:border-primary/40 transition-all duration-300 mx-4">
+                            <div class="flex text-primary mb-4 gap-1">
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                             </div>
-                            <p class="text-base md:text-lg font-body text-[#4B5563] leading-relaxed mb-8">
+                            <p class="text-base md:text-lg font-body text-text-muted leading-relaxed mb-8">
                                 "Inaara is an exceptional member of the CRM team. She has great knowledge of email marketing and CRM and continues to deliver work on time to a high standard."
                             </p>
                             <div class="flex items-center gap-4 mt-auto">
-                                <div class="w-12 h-12 rounded-full bg-[#e6f7ff] flex items-center justify-center border border-[#A5E2FF]/50 shrink-0">
-                                    <span class="material-symbols-outlined text-[#0073B2]">person</span>
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 shrink-0">
+                                    <span class="material-symbols-outlined text-primary">person</span>
                                 </div>
                                 <div>
-                                    <p class="font-serif text-lg text-[#003350] leading-none mb-1">Paul Kelly</p>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-[#0073B2]">Senior CRM Executive</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-white p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(165,226,255,0.15)] hover:shadow-[0_15px_40px_rgba(165,226,255,0.4)] border border-[#A5E2FF]/30 hover:border-[#A5E2FF] transition-all duration-300 mx-4">
-                            <div class="flex text-[#0073B2] mb-4 gap-1 drop-shadow-[0_0_2px_#A5E2FF]">
-                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
-                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
-                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
-                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
-                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
-                            </div>
-                            <p class="text-base md:text-lg font-body text-[#4B5563] leading-relaxed mb-8">
-                                "Her A/B testing strategies are simply top-notch. She effectively managed to increase our overall open rates by almost 25% within just one quarter!"
-                            </p>
-                            <div class="flex items-center gap-4 mt-auto">
-                                <div class="w-12 h-12 rounded-full bg-[#e6f7ff] flex items-center justify-center border border-[#A5E2FF]/50 shrink-0">
-                                    <span class="material-symbols-outlined text-[#0073B2]">person</span>
-                                </div>
-                                <div>
-                                    <p class="font-serif text-lg text-[#003350] leading-none mb-1">Sarah Thompson</p>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-[#0073B2]">Marketing Director</p>
+                                    <p class="font-serif text-lg text-text-main leading-none mb-1">Paul Kelly</p>
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-text-muted">Senior CRM Executive</p>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-white p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(165,226,255,0.15)] hover:shadow-[0_15px_40px_rgba(165,226,255,0.4)] border border-[#A5E2FF]/30 hover:border-[#A5E2FF] transition-all duration-300 mx-4">
-                            <div class="flex text-[#0073B2] mb-4 gap-1 drop-shadow-[0_0_2px_#A5E2FF]">
+                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-surface-light p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_40px_rgba(199,31,95,0.15)] border border-primary/10 hover:border-primary/40 transition-all duration-300 mx-4">
+                            <div class="flex text-primary mb-4 gap-1">
+                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+                            </div>
+                            <p class="text-base md:text-lg font-body text-text-muted leading-relaxed mb-8">
+                                "Her A/B testing strategies are simply top-notch. She effectively managed to increase our overall open rates by almost 25% within just one quarter!"
+                            </p>
+                            <div class="flex items-center gap-4 mt-auto">
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 shrink-0">
+                                    <span class="material-symbols-outlined text-primary">person</span>
+                                </div>
+                                <div>
+                                    <p class="font-serif text-lg text-text-main leading-none mb-1">Sarah Thompson</p>
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-text-muted">Marketing Director</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-surface-light p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_40px_rgba(199,31,95,0.15)] border border-primary/10 hover:border-primary/40 transition-all duration-300 mx-4">
+                            <div class="flex text-primary mb-4 gap-1">
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star_half</span>
                             </div>
-                            <p class="text-base md:text-lg font-body text-[#4B5563] leading-relaxed mb-8">
+                            <p class="text-base md:text-lg font-body text-text-muted leading-relaxed mb-8">
                                 "The way she translates complex lifecycle KPIs into actionable targets is incredible. A huge asset to our digital scaling strategies."
                             </p>
                             <div class="flex items-center gap-4 mt-auto">
-                                <div class="w-12 h-12 rounded-full bg-[#e6f7ff] flex items-center justify-center border border-[#A5E2FF]/50 shrink-0">
-                                    <span class="material-symbols-outlined text-[#0073B2]">person</span>
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 shrink-0">
+                                    <span class="material-symbols-outlined text-primary">person</span>
                                 </div>
                                 <div>
-                                    <p class="font-serif text-lg text-[#003350] leading-none mb-1">David Patel</p>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-[#0073B2]">Operations Head</p>
+                                    <p class="font-serif text-lg text-text-main leading-none mb-1">David Patel</p>
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-text-muted">Operations Head</p>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="flex shrink-0">
-                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-white p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(165,226,255,0.15)] hover:shadow-[0_15px_40px_rgba(165,226,255,0.4)] border border-[#A5E2FF]/30 hover:border-[#A5E2FF] transition-all duration-300 mx-4">
-                            <div class="flex text-[#0073B2] mb-4 gap-1 drop-shadow-[0_0_2px_#A5E2FF]">
+                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-surface-light p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_40px_rgba(199,31,95,0.15)] border border-primary/10 hover:border-primary/40 transition-all duration-300 mx-4">
+                            <div class="flex text-primary mb-4 gap-1">
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                             </div>
-                            <p class="text-base md:text-lg font-body text-[#4B5563] leading-relaxed mb-8">
+                            <p class="text-base md:text-lg font-body text-text-muted leading-relaxed mb-8">
                                 "Inaara is an exceptional member of the CRM team. She has great knowledge of email marketing and CRM and continues to deliver work on time to a high standard."
                             </p>
                             <div class="flex items-center gap-4 mt-auto">
-                                <div class="w-12 h-12 rounded-full bg-[#e6f7ff] flex items-center justify-center border border-[#A5E2FF]/50 shrink-0">
-                                    <span class="material-symbols-outlined text-[#0073B2]">person</span>
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 shrink-0">
+                                    <span class="material-symbols-outlined text-primary">person</span>
                                 </div>
                                 <div>
-                                    <p class="font-serif text-lg text-[#003350] leading-none mb-1">Paul Kelly</p>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-[#0073B2]">Senior CRM Executive</p>
+                                    <p class="font-serif text-lg text-text-main leading-none mb-1">Paul Kelly</p>
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-text-muted">Senior CRM Executive</p>
                                 </div>
                             </div>
                         </div>
-                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-white p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(165,226,255,0.15)] hover:shadow-[0_15px_40px_rgba(165,226,255,0.4)] border border-[#A5E2FF]/30 hover:border-[#A5E2FF] transition-all duration-300 mx-4">
-                            <div class="flex text-[#0073B2] mb-4 gap-1 drop-shadow-[0_0_2px_#A5E2FF]">
+
+                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-surface-light p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_40px_rgba(199,31,95,0.15)] border border-primary/10 hover:border-primary/40 transition-all duration-300 mx-4">
+                            <div class="flex text-primary mb-4 gap-1">
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                             </div>
-                            <p class="text-base md:text-lg font-body text-[#4B5563] leading-relaxed mb-8">
+                            <p class="text-base md:text-lg font-body text-text-muted leading-relaxed mb-8">
                                 "Her A/B testing strategies are simply top-notch. She effectively managed to increase our overall open rates by almost 25% within just one quarter!"
                             </p>
                             <div class="flex items-center gap-4 mt-auto">
-                                <div class="w-12 h-12 rounded-full bg-[#e6f7ff] flex items-center justify-center border border-[#A5E2FF]/50 shrink-0">
-                                    <span class="material-symbols-outlined text-[#0073B2]">person</span>
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 shrink-0">
+                                    <span class="material-symbols-outlined text-primary">person</span>
                                 </div>
                                 <div>
-                                    <p class="font-serif text-lg text-[#003350] leading-none mb-1">Sarah Thompson</p>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-[#0073B2]">Marketing Director</p>
+                                    <p class="font-serif text-lg text-text-main leading-none mb-1">Sarah Thompson</p>
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-text-muted">Marketing Director</p>
                                 </div>
                             </div>
                         </div>
-                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-white p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(165,226,255,0.15)] hover:shadow-[0_15px_40px_rgba(165,226,255,0.4)] border border-[#A5E2FF]/30 hover:border-[#A5E2FF] transition-all duration-300 mx-4">
-                            <div class="flex text-[#0073B2] mb-4 gap-1 drop-shadow-[0_0_2px_#A5E2FF]">
+
+                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-surface-light p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_40px_rgba(199,31,95,0.15)] border border-primary/10 hover:border-primary/40 transition-all duration-300 mx-4">
+                            <div class="flex text-primary mb-4 gap-1">
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star_half</span>
                             </div>
-                            <p class="text-base md:text-lg font-body text-[#4B5563] leading-relaxed mb-8">
+                            <p class="text-base md:text-lg font-body text-text-muted leading-relaxed mb-8">
                                 "The way she translates complex lifecycle KPIs into actionable targets is incredible. A huge asset to our digital scaling strategies."
                             </p>
                             <div class="flex items-center gap-4 mt-auto">
-                                <div class="w-12 h-12 rounded-full bg-[#e6f7ff] flex items-center justify-center border border-[#A5E2FF]/50 shrink-0">
-                                    <span class="material-symbols-outlined text-[#0073B2]">person</span>
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 shrink-0">
+                                    <span class="material-symbols-outlined text-primary">person</span>
                                 </div>
                                 <div>
-                                    <p class="font-serif text-lg text-[#003350] leading-none mb-1">David Patel</p>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-[#0073B2]">Operations Head</p>
+                                    <p class="font-serif text-lg text-text-main leading-none mb-1">David Patel</p>
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-text-muted">Operations Head</p>
                                 </div>
                             </div>
                         </div>
@@ -613,133 +532,135 @@
             <div class="relative flex overflow-hidden w-full mask-fade-edges pt-4">
                 <div class="flex w-max animate-marquee-left hover:pause-animation">
                     <div class="flex shrink-0">
-                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-white p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(165,226,255,0.15)] hover:shadow-[0_15px_40px_rgba(165,226,255,0.4)] border border-[#A5E2FF]/30 hover:border-[#A5E2FF] transition-all duration-300 mx-4">
-                            <div class="flex text-[#0073B2] mb-4 gap-1 drop-shadow-[0_0_2px_#A5E2FF]">
+                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-surface-light p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_40px_rgba(199,31,95,0.15)] border border-primary/10 hover:border-primary/40 transition-all duration-300 mx-4">
+                            <div class="flex text-primary mb-4 gap-1">
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                             </div>
-                            <p class="text-base md:text-lg font-body text-[#4B5563] leading-relaxed mb-8">
+                            <p class="text-base md:text-lg font-body text-text-muted leading-relaxed mb-8">
                                 "She has a natural affinity for data... combining a data-led mindset with a creative approach to problem solving and that makes her a genuine asset."
                             </p>
                             <div class="flex items-center gap-4 mt-auto">
-                                <div class="w-12 h-12 rounded-full bg-[#e6f7ff] flex items-center justify-center border border-[#A5E2FF]/50 shrink-0">
-                                    <span class="material-symbols-outlined text-[#0073B2]">person</span>
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 shrink-0">
+                                    <span class="material-symbols-outlined text-primary">person</span>
                                 </div>
                                 <div>
-                                    <p class="font-serif text-lg text-[#003350] leading-none mb-1">Yanique S.</p>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-[#0073B2]">Marketing Operations</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-white p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(165,226,255,0.15)] hover:shadow-[0_15px_40px_rgba(165,226,255,0.4)] border border-[#A5E2FF]/30 hover:border-[#A5E2FF] transition-all duration-300 mx-4">
-                            <div class="flex text-[#0073B2] mb-4 gap-1 drop-shadow-[0_0_2px_#A5E2FF]">
-                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
-                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
-                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
-                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
-                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
-                            </div>
-                            <p class="text-base md:text-lg font-body text-[#4B5563] leading-relaxed mb-8">
-                                "Inaara's automated CRM journeys were a game-changer. She transformed how we nurture our leads, increasing qualified sign-ups by 20%."
-                            </p>
-                            <div class="flex items-center gap-4 mt-auto">
-                                <div class="w-12 h-12 rounded-full bg-[#e6f7ff] flex items-center justify-center border border-[#A5E2FF]/50 shrink-0">
-                                    <span class="material-symbols-outlined text-[#0073B2]">person</span>
-                                </div>
-                                <div>
-                                    <p class="font-serif text-lg text-[#003350] leading-none mb-1">Emily Rodriguez</p>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-[#0073B2]">Growth Lead</p>
+                                    <p class="font-serif text-lg text-text-main leading-none mb-1">Yanique S.</p>
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-text-muted">Marketing Operations</p>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-white p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(165,226,255,0.15)] hover:shadow-[0_15px_40px_rgba(165,226,255,0.4)] border border-[#A5E2FF]/30 hover:border-[#A5E2FF] transition-all duration-300 mx-4">
-                            <div class="flex text-[#0073B2] mb-4 gap-1 drop-shadow-[0_0_2px_#A5E2FF]">
+                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-surface-light p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_40px_rgba(199,31,95,0.15)] border border-primary/10 hover:border-primary/40 transition-all duration-300 mx-4">
+                            <div class="flex text-primary mb-4 gap-1">
+                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star_half</span>
+                            </div>
+                            <p class="text-base md:text-lg font-body text-text-muted leading-relaxed mb-8">
+                                "Inaara's automated CRM journeys were a game-changer. She transformed how we nurture our leads, increasing qualified sign-ups by 20%."
+                            </p>
+                            <div class="flex items-center gap-4 mt-auto">
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 shrink-0">
+                                    <span class="material-symbols-outlined text-primary">person</span>
+                                </div>
+                                <div>
+                                    <p class="font-serif text-lg text-text-main leading-none mb-1">Emily Rodriguez</p>
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-text-muted">Growth Lead</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-surface-light p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_40px_rgba(199,31,95,0.15)] border border-primary/10 hover:border-primary/40 transition-all duration-300 mx-4">
+                            <div class="flex text-primary mb-4 gap-1">
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                             </div>
-                            <p class="text-base md:text-lg font-body text-[#4B5563] leading-relaxed mb-8">
+                            <p class="text-base md:text-lg font-body text-text-muted leading-relaxed mb-8">
                                 "She really understands personal branding. Highly recommend her for anyone looking to scale their LinkedIn presence effectively."
                             </p>
                             <div class="flex items-center gap-4 mt-auto">
-                                <div class="w-12 h-12 rounded-full bg-[#e6f7ff] flex items-center justify-center border border-[#A5E2FF]/50 shrink-0">
-                                    <span class="material-symbols-outlined text-[#0073B2]">person</span>
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 shrink-0">
+                                    <span class="material-symbols-outlined text-primary">person</span>
                                 </div>
                                 <div>
-                                    <p class="font-serif text-lg text-[#003350] leading-none mb-1">James Carter</p>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-[#0073B2]">Founder</p>
+                                    <p class="font-serif text-lg text-text-main leading-none mb-1">James Carter</p>
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-text-muted">Founder</p>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="flex shrink-0">
-                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-white p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(165,226,255,0.15)] hover:shadow-[0_15px_40px_rgba(165,226,255,0.4)] border border-[#A5E2FF]/30 hover:border-[#A5E2FF] transition-all duration-300 mx-4">
-                            <div class="flex text-[#0073B2] mb-4 gap-1 drop-shadow-[0_0_2px_#A5E2FF]">
+                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-surface-light p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_40px_rgba(199,31,95,0.15)] border border-primary/10 hover:border-primary/40 transition-all duration-300 mx-4">
+                            <div class="flex text-primary mb-4 gap-1">
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                             </div>
-                            <p class="text-base md:text-lg font-body text-[#4B5563] leading-relaxed mb-8">
+                            <p class="text-base md:text-lg font-body text-text-muted leading-relaxed mb-8">
                                 "She has a natural affinity for data... combining a data-led mindset with a creative approach to problem solving and that makes her a genuine asset."
                             </p>
                             <div class="flex items-center gap-4 mt-auto">
-                                <div class="w-12 h-12 rounded-full bg-[#e6f7ff] flex items-center justify-center border border-[#A5E2FF]/50 shrink-0">
-                                    <span class="material-symbols-outlined text-[#0073B2]">person</span>
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 shrink-0">
+                                    <span class="material-symbols-outlined text-primary">person</span>
                                 </div>
                                 <div>
-                                    <p class="font-serif text-lg text-[#003350] leading-none mb-1">Yanique S.</p>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-[#0073B2]">Marketing Operations</p>
+                                    <p class="font-serif text-lg text-text-main leading-none mb-1">Yanique S.</p>
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-text-muted">Marketing Operations</p>
                                 </div>
                             </div>
                         </div>
-                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-white p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(165,226,255,0.15)] hover:shadow-[0_15px_40px_rgba(165,226,255,0.4)] border border-[#A5E2FF]/30 hover:border-[#A5E2FF] transition-all duration-300 mx-4">
-                            <div class="flex text-[#0073B2] mb-4 gap-1 drop-shadow-[0_0_2px_#A5E2FF]">
+
+                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-surface-light p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_40px_rgba(199,31,95,0.15)] border border-primary/10 hover:border-primary/40 transition-all duration-300 mx-4">
+                            <div class="flex text-primary mb-4 gap-1">
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
-                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star_half</span>
                             </div>
-                            <p class="text-base md:text-lg font-body text-[#4B5563] leading-relaxed mb-8">
+                            <p class="text-base md:text-lg font-body text-text-muted leading-relaxed mb-8">
                                 "Inaara's automated CRM journeys were a game-changer. She transformed how we nurture our leads, increasing qualified sign-ups by 20%."
                             </p>
                             <div class="flex items-center gap-4 mt-auto">
-                                <div class="w-12 h-12 rounded-full bg-[#e6f7ff] flex items-center justify-center border border-[#A5E2FF]/50 shrink-0">
-                                    <span class="material-symbols-outlined text-[#0073B2]">person</span>
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 shrink-0">
+                                    <span class="material-symbols-outlined text-primary">person</span>
                                 </div>
                                 <div>
-                                    <p class="font-serif text-lg text-[#003350] leading-none mb-1">Emily Rodriguez</p>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-[#0073B2]">Growth Lead</p>
+                                    <p class="font-serif text-lg text-text-main leading-none mb-1">Emily Rodriguez</p>
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-text-muted">Growth Lead</p>
                                 </div>
                             </div>
                         </div>
-                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-white p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(165,226,255,0.15)] hover:shadow-[0_15px_40px_rgba(165,226,255,0.4)] border border-[#A5E2FF]/30 hover:border-[#A5E2FF] transition-all duration-300 mx-4">
-                            <div class="flex text-[#0073B2] mb-4 gap-1 drop-shadow-[0_0_2px_#A5E2FF]">
+
+                        <div class="w-[300px] sm:w-[350px] md:w-[450px] flex-shrink-0 bg-surface-light p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-[0_10px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_40px_rgba(199,31,95,0.15)] border border-primary/10 hover:border-primary/40 transition-all duration-300 mx-4">
+                            <div class="flex text-primary mb-4 gap-1">
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                                 <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
                             </div>
-                            <p class="text-base md:text-lg font-body text-[#4B5563] leading-relaxed mb-8">
+                            <p class="text-base md:text-lg font-body text-text-muted leading-relaxed mb-8">
                                 "She really understands personal branding. Highly recommend her for anyone looking to scale their LinkedIn presence effectively."
                             </p>
                             <div class="flex items-center gap-4 mt-auto">
-                                <div class="w-12 h-12 rounded-full bg-[#e6f7ff] flex items-center justify-center border border-[#A5E2FF]/50 shrink-0">
-                                    <span class="material-symbols-outlined text-[#0073B2]">person</span>
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 shrink-0">
+                                    <span class="material-symbols-outlined text-primary">person</span>
                                 </div>
                                 <div>
-                                    <p class="font-serif text-lg text-[#003350] leading-none mb-1">James Carter</p>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-[#0073B2]">Founder</p>
+                                    <p class="font-serif text-lg text-text-main leading-none mb-1">James Carter</p>
+                                    <p class="text-[10px] font-bold uppercase tracking-widest text-text-muted">Founder</p>
                                 </div>
                             </div>
                         </div>
@@ -749,121 +670,100 @@
         </section>
 
         <section id="contact" class="max-w-screen-xl mx-auto px-4 sm:px-8 py-16 md:py-24">
-            <div
-                class="bg-[#faf9f7] rounded-[2rem] p-6 sm:p-12 lg:p-20 grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 border border-[#A5E2FF]/40 shadow-[0_20px_50px_rgba(165,226,255,0.2)] relative overflow-hidden">
-                
+            <div class="bg-surface-light rounded-[2rem] p-6 sm:p-12 lg:p-20 grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 border border-primary/20 shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative overflow-hidden">
+
                 <div class="relative z-10 flex flex-col justify-center">
-                    <h2 class="text-4xl md:text-6xl font-serif text-[#003350] mb-6 md:mb-8 leading-tight">Let's build your <br /><span
+                    <h2 class="text-4xl md:text-6xl font-serif text-text-main mb-6 md:mb-8 leading-tight">Let's build your <br /><span
                             class="text-glow font-bold">next campaign.</span></h2>
-                    <p class="text-[#004B73] text-base md:text-lg mb-10 md:mb-12 leading-relaxed max-w-sm">I'm seeking opportunities
+                    <p class="text-text-muted text-base md:text-lg mb-10 md:mb-12 leading-relaxed max-w-sm">I'm seeking opportunities
                         where I can take greater ownership of email strategy, automation, and performance optimization.
                     </p>
                     <div class="space-y-6">
                         <a class="flex items-center gap-4 group" href="mailto:itouryani@gmail.com">
-                            <div
-                                class="w-10 h-10 rounded-full bg-[#A5E2FF]/20 flex items-center justify-center group-hover:bg-[#A5E2FF]/50 group-hover:shadow-[0_0_15px_#A5E2FF] transition-all shrink-0">
-                                <span class="material-symbols-outlined text-[#0073B2] text-xl">alternate_email</span>
+                            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center transition-all shrink-0">
+                                <span class="material-symbols-outlined text-primary text-xl">alternate_email</span>
                             </div>
-                            <span class="font-semibold text-[#004B73] break-all">itouryani@gmail.com</span>
+                            <span class="font-semibold text-text-muted break-all">itouryani@gmail.com</span>
                         </a>
                         <div class="flex items-center gap-4 group">
-                            <div class="w-10 h-10 rounded-full bg-[#A5E2FF]/20 flex items-center justify-center group-hover:bg-[#A5E2FF]/50 group-hover:shadow-[0_0_15px_#A5E2FF] transition-all shrink-0">
-                                <span class="material-symbols-outlined text-[#0073B2] text-xl">location_on</span>
+                            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center transition-all shrink-0">
+                                <span class="material-symbols-outlined text-primary text-xl">location_on</span>
                             </div>
-                            <span class="font-semibold text-[#004B73]">United Kingdom / Remote</span>
+                            <span class="font-semibold text-text-muted">United Kingdom / Remote</span>
                         </div>
                     </div>
                 </div>
-                
-                <div class="bg-white/80 backdrop-blur-md p-6 sm:p-8 rounded-2xl shadow-[0_10px_40px_rgba(165,226,255,0.3)] relative z-10 border border-[#A5E2FF]/40 hover:shadow-[0_15px_50px_rgba(165,226,255,0.5)] transition-all flex flex-col justify-center min-h-[350px]">
-                    
+
+                <div class="bg-[#18181B] backdrop-blur-md p-6 sm:p-8 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.6)] relative z-10 border border-primary/20 transition-all flex flex-col justify-center min-h-[350px]">
+
                     <form id="contactForm" class="space-y-6 w-full transition-opacity duration-500">
                         <div>
-                            <label
-                                class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-[#0073B2]">Your
-                                Name</label>
-                            <input
-                                name="name" required
-                                class="w-full bg-[#f2fbff] border-0 border-b border-[#A5E2FF] focus:ring-0 focus:border-[#0073B2] focus:shadow-[0_5px_10px_-5px_#A5E2FF] px-4 py-3 text-sm placeholder:text-[#004B73]/40 transition-all outline-none"
-                                placeholder="Jane Doe" type="text" />
+                            <label class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-text-main">Your Name</label>
+                            <input name="name" required class="w-full bg-[#18181B] border-0 border-b border-primary/40 focus:ring-0 focus:border-primary text-white px-4 py-3 text-sm placeholder:text-text-muted/40 transition-all outline-none" placeholder="Jane Doe" type="text" />
                         </div>
                         <div>
-                            <label
-                                class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-[#0073B2]">Email
-                                Address</label>
-                            <input
-                                name="email" required
-                                class="w-full bg-[#f2fbff] border-0 border-b border-[#A5E2FF] focus:ring-0 focus:border-[#0073B2] focus:shadow-[0_5px_10px_-5px_#A5E2FF] px-4 py-3 text-sm placeholder:text-[#004B73]/40 transition-all outline-none"
-                                placeholder="jane@example.com" type="email" />
+                            <label class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-text-main">Email Address</label>
+                            <input name="email" required class="w-full bg-[#18181B] border-0 border-b border-primary/40 focus:ring-0 focus:border-primary text-white px-4 py-3 text-sm placeholder:text-text-muted/40 transition-all outline-none" placeholder="jane@example.com" type="email" />
                         </div>
                         <div>
-                            <label
-                                class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-[#0073B2]">Project
-                                Inquiry</label>
-                            <textarea
-                                name="message" required
-                                class="w-full bg-[#f2fbff] border-0 border-b border-[#A5E2FF] focus:ring-0 focus:border-[#0073B2] focus:shadow-[0_5px_10px_-5px_#A5E2FF] px-4 py-3 text-sm placeholder:text-[#004B73]/40 transition-all outline-none resize-none"
-                                placeholder="Briefly describe your marketing goals..." rows="3"></textarea>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-text-main">Project Inquiry</label>
+                            <textarea name="message" required class="w-full bg-[#18181B] border-0 border-b border-primary/40 focus:ring-0 focus:border-primary text-white px-4 py-3 text-sm placeholder:text-text-muted/40 transition-all outline-none resize-none" placeholder="Briefly describe your marketing goals..." rows="3"></textarea>
                         </div>
-                        <button id="submitBtn" type="submit"
-                            class="w-full bg-[#A5E2FF] text-[#003350] py-4 rounded-xl font-bold text-lg shadow-[0_0_20px_rgba(165,226,255,0.6)] hover:shadow-[0_0_30px_rgba(165,226,255,1)] transition-all hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2">
+                        <button id="submitBtn" type="submit" class="w-full bg-primary text-text-main py-4 rounded-xl font-bold text-lg shadow-[0_4px_15px_rgba(199,31,95,0.3)] hover:shadow-[0_8px_25px_rgba(199,31,95,0.5)] transition-all hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2">
                             <span>Send Inquiry</span>
                         </button>
                     </form>
 
                     <div id="successMessage" class="hidden text-center py-8 animate-fade-up w-full">
-                        <div class="w-20 h-20 bg-[#e6f7ff] rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-[#A5E2FF] shadow-[0_0_20px_rgba(165,226,255,0.5)]">
-                            <span class="material-symbols-outlined text-[#0073B2] text-4xl">check_circle</span>
+                        <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-primary shadow-[0_4px_15px_rgba(199,31,95,0.3)]">
+                            <span class="material-symbols-outlined text-primary text-4xl">check_circle</span>
                         </div>
-                        <h3 class="text-3xl font-serif text-[#003350] mb-3">Message Sent!</h3>
-                        <p class="text-[#004B73] text-sm md:text-base leading-relaxed">Thank you for reaching out. I have received your message and will get back to you shortly.</p>
-                        <button onclick="resetForm()" class="mt-8 text-[10px] md:text-[12px] font-bold uppercase tracking-widest text-[#0073B2] hover:text-[#A5E2FF] transition-all">Send another message</button>
+                        <h3 class="text-3xl font-serif text-text-main mb-3">Message Sent!</h3>
+                        <p class="text-text-muted text-sm md:text-base leading-relaxed">Thank you for reaching out. I have received your message and will get back to you shortly.</p>
+                        <button onclick="resetForm()" class="mt-8 text-[10px] md:text-[12px] font-bold uppercase tracking-widest text-text-main hover:text-primary transition-all">Send another message</button>
                     </div>
 
                 </div>
             </div>
         </section>
     </main>
-    
-    <footer class="w-full bg-[#f2fbff] border-t border-[#A5E2FF]/40 relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-t from-[#A5E2FF]/20 to-transparent pointer-events-none"></div>
+
+    <footer class="w-full bg-surface-alt border-t border-primary/20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent pointer-events-none"></div>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-6 md:px-12 py-16 md:py-20 max-w-screen-2xl mx-auto relative z-10">
             <div class="col-span-1 md:col-span-2 space-y-6">
-                <div class="text-3xl font-serif text-[#003350] drop-shadow-[0_0_5px_#A5E2FF]">Inaara Touryani</div>
-                <p class="text-[#004B73] font-body text-sm leading-relaxed max-w-xs">Email Marketing & CRM
-                    Specialist | Top 1% LinkedIn Creator Worldwide</p>
+                <div class="text-3xl font-serif text-text-main flex items-center gap-2">Inaara Touryani<span class="text-primary">.</span></div>
+                <p class="text-text-muted font-body text-sm leading-relaxed max-w-xs">Email Marketing & CRM Specialist | Top 1% LinkedIn Creator Worldwide</p>
             </div>
             <div class="flex flex-col gap-4">
-                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#0073B2] mb-2 drop-shadow-[0_0_5px_#A5E2FF]">Explore</span>
-                <a class="text-[#004B73] hover:text-[#0073B2] hover:drop-shadow-[0_0_8px_#A5E2FF] transition-all text-sm" href="#services">Campaign
-                    Strategy</a>
-                <a class="text-[#004B73] hover:text-[#0073B2] hover:drop-shadow-[0_0_8px_#A5E2FF] transition-all text-sm" href="#insights">Analytics &
-                    GA4</a>
-                <a class="text-[#004B73] hover:text-[#0073B2] hover:drop-shadow-[0_0_8px_#A5E2FF] transition-all text-sm" href="#contact">Contact Me</a>
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-text-main mb-2">Explore</span>
+                <a class="text-text-muted hover:text-primary transition-all text-sm" href="#services">Campaign Strategy</a>
+                <a class="text-text-muted hover:text-primary transition-all text-sm" href="#insights">Analytics & GA4</a>
+                <a class="text-text-muted hover:text-primary transition-all text-sm" href="#contact">Contact Me</a>
             </div>
             <div class="flex flex-col gap-4">
-                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#0073B2] mb-2 drop-shadow-[0_0_5px_#A5E2FF]">Connect</span>
-                <a class="text-[#004B73] hover:text-[#0073B2] hover:drop-shadow-[0_0_8px_#A5E2FF] transition-all text-sm" href="#">LinkedIn</a>
-                <a class="text-[#004B73] hover:text-[#0073B2] hover:drop-shadow-[0_0_8px_#A5E2FF] transition-all text-sm" href="#">Substack</a>
-                <a class="text-[#004B73] hover:text-[#0073B2] hover:drop-shadow-[0_0_8px_#A5E2FF] transition-all text-sm" href="#">YouTube</a>
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-text-main mb-2">Connect</span>
+                <a class="text-text-muted hover:text-primary transition-all text-sm" href="#">LinkedIn</a>
+                <a class="text-text-muted hover:text-primary transition-all text-sm" href="#">Substack</a>
+                <a class="text-text-muted hover:text-primary transition-all text-sm" href="#">YouTube</a>
             </div>
         </div>
         <div class="max-w-screen-2xl mx-auto px-6 md:px-12 pb-12 relative z-10">
-            <div
-                class="border-t border-[#A5E2FF] pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-bold uppercase tracking-widest text-[#004B73] text-center md:text-left">
+            <div class="border-t border-primary/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-bold uppercase tracking-widest text-text-muted text-center md:text-left">
                 <span>© 2026 Inaara Touryani. All rights reserved.</span>
                 <div class="flex gap-6">
-                    <span class="material-symbols-outlined text-base hover:text-[#A5E2FF] hover:drop-shadow-[0_0_10px_#A5E2FF] transition-all cursor-pointer">campaign</span>
-                    <span class="material-symbols-outlined text-base hover:text-[#A5E2FF] hover:drop-shadow-[0_0_10px_#A5E2FF] transition-all cursor-pointer">mail</span>
+                    <span class="material-symbols-outlined text-base hover:text-primary transition-all cursor-pointer">campaign</span>
+                    <span class="material-symbols-outlined text-base hover:text-primary transition-all cursor-pointer">mail</span>
                 </div>
             </div>
         </div>
     </footer>
 
     <script>
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault(); 
-            
+        // Form Handling
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
             const btn = document.getElementById('submitBtn');
             const form = document.getElementById('contactForm');
             const successMsg = document.getElementById('successMessage');
@@ -874,12 +774,12 @@
 
             setTimeout(() => {
                 form.style.opacity = '0';
-                
+
                 setTimeout(() => {
                     form.classList.add('hidden');
                     successMsg.classList.remove('hidden');
-                }, 300); 
-                
+                }, 300);
+
             }, 1500);
         });
 
@@ -890,7 +790,7 @@
 
             form.reset();
             form.style.opacity = '1';
-            
+
             btn.innerHTML = '<span>Send Inquiry</span>';
             btn.disabled = false;
             btn.classList.remove('opacity-80', 'cursor-not-allowed');
@@ -898,6 +798,36 @@
             successMsg.classList.add('hidden');
             form.classList.remove('hidden');
         }
+
+        // Mobile Menu Handling
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+                menuIcon.textContent = 'close';
+                document.body.style.overflow = 'hidden'; 
+            } else {
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                menuIcon.textContent = 'menu';
+                document.body.style.overflow = '';
+            }
+        }
+
+        mobileMenuToggle.addEventListener('click', toggleMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (isMenuOpen) toggleMenu();
+            });
+        });
     </script>
 </body>
 
